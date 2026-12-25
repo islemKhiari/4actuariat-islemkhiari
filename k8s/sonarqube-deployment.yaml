@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sonarqube
+  namespace: devops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sonarqube
+  template:
+    metadata:
+      labels:
+        app: sonarqube
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 0
+        fsGroup: 0
+      containers:
+        - name: sonarqube
+          image: sonarqube:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9000
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "4Gi"
+              cpu: "2"
+          startupProbe:
+            tcpSocket:
+              port: 9000
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /api/system/status
+              port: 9000
+            periodSeconds: 10
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket:
+              port: 9000
+            periodSeconds: 20
+            failureThreshold: 3
+          volumeMounts:
+            - name: sonar-storage
+              mountPath: /opt/sonarqube/data
+              subPath: sonar-data
+            - name: sonar-storage
+              mountPath: /opt/sonarqube/extensions
+              subPath: sonar-extensions
+            - name: sonar-logs
+              mountPath: /opt/sonarqube/logs
+            - name: sonar-temp
+              mountPath: /opt/sonarqube/temp
+      volumes:
+        - name: sonar-storage
+          persistentVolumeClaim:
+            claimName: sonar-pvc
+        - name: sonar-logs
+          emptyDir: {}
+        - name: sonar-temp
+          emptyDir: {}
