@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: islem003/4actuariat-islemkhiari-front:1
+          image: islem003/4actuariat-islemkhiari-front:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

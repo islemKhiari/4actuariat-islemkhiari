@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: islem003/4actuariat-islemkhiari-back:1
+          image: islem003/4actuariat-islemkhiari-back:IMAGE_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8089
