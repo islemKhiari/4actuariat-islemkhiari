@@ -41,11 +41,14 @@ kind: Service
 metadata:
   name: backend
   namespace: devops
+  labels:
+    app: backend
 spec:
   type: NodePort
   selector:
     app: backend
   ports:
-    - port: 8089
+    - name: http
+      port: 8089
       targetPort: 8089
       nodePort: 30089
