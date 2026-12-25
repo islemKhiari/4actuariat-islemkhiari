@@ -31,7 +31,7 @@ pipeline {
                 dir('backend') {
                     withSonarQubeEnv('sonarqube') {
                         sh '''
-                            mvn sonar:sonar \
+                            mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
                             -Dsonar.projectKey=4actuariat-islemkhiari
                         '''
                     }
