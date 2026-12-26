@@ -125,12 +125,49 @@ pipeline {
         }
     }
 
-    post {
-        success {
-            echo 'CI/CD Pipeline terminé avec succès !'
-        }
-        failure {
-            echo 'Le pipeline a échoué. Vérifier les logs Jenkins.'
-        }
+
+post {
+    success {
+        echo 'CI/CD Pipeline terminé avec succès !'
+
+        emailext(
+            subject: "SUCCESS: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+            body: """
+                Bonjour,
+
+                Le pipeline CI/CD s'est terminé avec succès !
+
+                Projet : ${env.JOB_NAME}
+                Build : #${env.BUILD_NUMBER}
+                Statut : SUCCESS
+
+                Consultez les détails :
+                ${env.BUILD_URL}
+            """,
+            to: 'islemkhiari20@gmail.com'
+        )
     }
+
+    failure {
+        echo 'Le pipeline a échoué. Vérifier les logs Jenkins.'
+
+        emailext(
+            subject: "FAILURE: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+            body: """
+                Bonjour,
+
+                Le pipeline CI/CD a échoué.
+
+                Projet : ${env.JOB_NAME}
+                Build : #${env.BUILD_NUMBER}
+                Statut : FAILURE
+
+                Consultez les logs :
+                ${env.BUILD_URL}
+            """,
+            to: 'islemkhiari20@gmail.com'
+        )
+    }
+}
+
 }
